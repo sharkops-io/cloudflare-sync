@@ -1,6 +1,7 @@
 # Shared steps live in sharkops-io/.github; this file only says which run.
 # One tag vX.Y.Z releases both the image (ghcr.io/sharkops-io/cloudflare-sync:vX.Y.Z)
-# and the chart (oci://ghcr.io/sharkops-io/charts/cloudflare-sync, version X.Y.Z).
+# and the chart (oci://ghcr.io/sharkops-io/charts/cloudflare-sync, version X.Y.Z,
+# appVersion vX.Y.Z so the chart's default image is the one this tag pushed).
 name: ci
 
 on:
@@ -22,6 +23,7 @@ jobs:
     uses: sharkops-io/.github/.github/workflows/chart.yml@main
     with:
       path: chart
+      app-version-from-tag: true
     permissions:
       contents: read
       packages: write
