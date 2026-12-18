@@ -312,6 +312,15 @@ class ReleaseTests(unittest.TestCase):
                                if l.startswith("appVersion:"))
         self.assertEqual(app_version, "v" + cs.VERSION)
 
+    def test_a_tag_build_matches_the_code(self):
+        # The release chart and image jobs wait for these tests, so a tag
+        # whose name differs from VERSION publishes nothing.
+        if os.environ.get("GITHUB_REF_TYPE") != "tag":
+            self.skipTest("not a tag build")
+        self.assertEqual(os.environ.get("GITHUB_REF_NAME"), "v" + cs.VERSION,
+                         "bump VERSION in cloudflare_sync.py (and appVersion in "
+                         "chart/Chart.yaml) to the tag before tagging")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -41,7 +41,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-VERSION = "0.1.0"
+VERSION = "0.1.3"
 CF_API = "https://api.cloudflare.com/client/v4"
 SA_DIR = "/var/run/secrets/kubernetes.io/serviceaccount"
 
