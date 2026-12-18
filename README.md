@@ -198,6 +198,10 @@ helm unittest --strict -f 'tests/*.yaml' chart
 The tests run the real HTTP client against in-process fakes of the Cloudflare
 and Kubernetes APIs, shaped after Cloudflare's published OpenAPI schema.
 
+To release, bump `VERSION` in `cloudflare_sync.py`, `appVersion` in
+`chart/Chart.yaml` and the image in `chart/tests/chart_test.yaml` in a PR, then push the tag `vX.Y.Z` on main. A tag that
+does not match `VERSION` fails its tests and publishes nothing.
+
 ## License
 
 Apache-2.0
